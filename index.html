@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#8061b4"><title>هِمَّةُ قارِئٍ</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand-mark">هـ</div>
+  <div><h1>هِمَّةُ قارِئٍ</h1><p>نقرأ، نتدرّب، ونرتقي</p></div>
+  <button id="teacherBtn" class="ghost">دخول المعلمة</button>
+</header>
+<main>
+<section id="welcome" class="hero">
+  <div><span class="eyebrow">مرحبًا بأبطال القراءة</span><h2>كلُّ قراءةٍ خطوةٌ نحو التميّز ✨</h2>
+  <p>اختَر اسمك، وأدخل رمزك السري لتبدأ رحلتك.</p></div>
+  <div class="book-art" aria-hidden="true">📚</div>
+</section>
+<section id="login" class="panel">
+  <h2>دخول الطالب</h2>
+  <label>اسم الطالب</label><select id="studentSelect"><option value="">اختَر اسمك</option></select>
+  <label>رمز الدخول المكوّن من 4 أرقام</label><input id="pin" inputmode="numeric" maxlength="4" placeholder="••••">
+  <button id="loginBtn" class="primary">دخول إلى عالمي</button><p id="loginMsg" class="message"></p>
+</section>
+<section id="studentArea" class="hidden">
+  <div class="welcome-line"><h2 id="studentHello"></h2><button id="logoutBtn" class="ghost">تسجيل الخروج</button></div>
+  <div class="tiles">
+    <button class="tile" data-tab="reading"><span>📖</span><b>بطاقات القراءة</b><small>اقرأ وسجّل صوتك</small></button>
+    <button class="tile" data-tab="dictation"><span>✏️</span><b>تحدّي الإملاء</b><small>استمع واكتب إجابتك</small></button>
+    <button class="tile" data-tab="progress"><span>🌟</span><b>إنجازاتي</b><small>تابع تقدمك</small></button>
+  </div>
+  <section id="reading" class="panel tab">
+    <h2>بطاقات القراءة</h2><div id="cards" class="cards"></div>
+    <div id="reader" class="reader hidden"><h3 id="cardTitle"></h3><div id="cardText" class="reading-text"></div>
+      <div class="actions"><button id="recordBtn" class="primary">● بدء التسجيل</button><button id="stopBtn" disabled>إيقاف</button><button id="playBtn" disabled>استماع</button><button id="submitReadBtn" disabled>إرسال للمعلمة</button></div><audio id="playback" controls class="hidden"></audio><p id="recordMsg" class="message"></p>
+    </div>
+  </section>
+  <section id="dictation" class="panel tab hidden"><h2>تحدّي الإملاء</h2><p>تبقى التدريبات متاحة بعد موعدها، ويمكنك حلّها في أي وقت.</p><div id="dictations"></div></section>
+  <section id="progress" class="panel tab hidden"><h2>إنجازاتي</h2><div id="myProgress"></div></section>
+</section>
+<section id="teacherArea" class="panel hidden">
+  <div class="welcome-line"><h2>لوحة المعلمة</h2><button id="teacherLogout" class="ghost">إغلاق</button></div>
+  <p class="notice">هذه نسخة تأسيسية. بيانات الطلاب التجريبية لا تُنشر ولا تُحفظ على خادم حتى إعداد Firebase ومراجعة صلاحيات الدخول.</p>
+  <div class="admin-grid">
+    <div><h3>إضافة بطاقة قراءة</h3><label>عنوان البطاقة</label><input id="newCardTitle"><label>نص البطاقة</label><textarea id="newCardText" rows="5"></textarea><button id="addCard" class="primary">إضافة البطاقة</button></div>
+    <div><h3>إضافة إملاء</h3><label>عنوان الإملاء</label><input id="newDictTitle"><label>النص الصحيح</label><textarea id="newDictText" rows="4"></textarea><label>تاريخ العرض</label><input id="newDictDate" type="date"><button id="addDict" class="primary">إضافة الإملاء</button></div>
+  </div>
+  <h3>قائمة الطلاب</h3><div id="roster"></div>
+  <h3>التسجيلات والنتائج على هذا الجهاز</h3><div id="submissions"></div>
+</section>
+</main>
+<footer>إعداد الأستاذة صالحة الحميدية</footer>
+<script type="module" src="/app.js"></script>
+</body></html>
